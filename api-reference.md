@@ -82,13 +82,13 @@ Keep `message` to continue the conversation. A turn can contain both text and to
 
 | Capability | What it enables |
 | --- | --- |
-| `text` | Text generation and streaming. |
-| `structured-output` | Answers that match a JSON Schema. |
-| `tool-use` | Calls for the app to handle. |
-| `reasoning` | A request for extra model reasoning work. |
-| `embedding` | Text vectors through `embed()`. |
-| `vision` | Image input to generation. |
-| `audio` | Audio input to generation. |
+| `generate` | Text generation and streaming. |
+| `generate.output.schema` | Answers that match a JSON Schema. |
+| `generate.tools` | Calls for the app to handle. |
+| `generate.reasoning` | A request for extra model reasoning work. |
+| `generate.input.image` | Image input to generation. |
+| `generate.input.audio` | Audio input to generation. |
+| `embed` | Text vectors through `embed()`. |
 
 Model info includes its ID, availability, coarse context and output limits, and default options. The limits are coarsened to reduce fingerprinting.
 
@@ -129,7 +129,7 @@ Use the signal to stop generation.
 
 ### Getting a structured answer
 
-A model with `structured-output` can return an object that matches a schema:
+A model with `generate.output.schema` can return an object that matches a schema:
 
 ```js
 const result = await navigator.models.generate(model, {
@@ -197,7 +197,7 @@ const result = await navigator.models.generate(model, {
 });
 ```
 
-`photoFile` is a `File` or `Blob` the app already has, such as a file the user selected. Audio uses `{ type: "audio", audio: audioFile }`. Image and audio inputs require models with the `vision` and `audio` capabilities, respectively. Each call accepts one media part: an image or an audio clip.
+`photoFile` is a `File` or `Blob` the app already has, such as a file the user selected. Audio uses `{ type: "audio", audio: audioFile }`. Image and audio inputs require models with the `generate.input.image` and `generate.input.audio` capabilities, respectively. Each call accepts one media part: an image or an audio clip.
 
 ### Errors
 
